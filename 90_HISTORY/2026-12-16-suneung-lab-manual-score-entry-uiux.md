@@ -189,4 +189,14 @@ Owner 제공 카피(권위): `직접 입력 등급: N등급` / `시스템 산출
 
 ---
 
-**경계 재확인:** 본 명세는 화면·상호작용·카피 범위이며 코드/DB/RPC/마이그레이션/Production을 변경하지 않는다. 저장·등급 산출·영속화는 Codex가 담당하고, 두 작업은 §1·§8 경계에서 분리된다.
+## 12. 구현 반영 (2026-12-16, Owner 승인·수정 후)
+
+Owner가 명세를 승인하며 메인 IA를 수정하고 **실제 Flutter UI 구현**을 지시 → APP(Flutter)에 UI 구현 완료(브랜치). 저장·등급 산출은 Codex.
+
+- 메인 IA 수정: 시험 먼저 선택 구조 폐기 → **2×2 메뉴**([모의고사·수능 시험 보기][점수 입력] / [성적 분석][합격 가능 대학 조회]; 뒤 둘은 준비 중, 탭 시 "서비스 준비 중이에요."). 2×2 아래 독립 **나의 오답노트** 카드(기존 답안 확인 연결). **나의 성적 기록**은 제목+새로고침(우측)+연도/학년/과목 필터, 하단 '모의고사로 가기' 제거.
+- 점수 입력: 기능 진입 후 시험 선택 → 여러 과목 한 화면. 원점수 **소수점** 허용(숫자 키보드), 등급 1~9 선택. 국어·수학 선택과목 단일·탐구 최대 2개(실제 과목 체계).
+- 등급 표시: 학생 입력 최우선, **한 줄만**(학생 입력 / 시스템 추정 / 공식 확정 중 하나) — 학생·추정 동시 표시 안 함.
+- 구현: `legendstudy-app` PR [#13](https://github.com/LC3808/legendstudy-app/pull/13) (branch `claude/suneung-lab-manual-score-ui-20261216`). 신규 `lib/features/lab/suneung_lab_page.dart` + `lib/features/lab/manual_score/*`; 수정 `router.dart`/`lab_page.dart`/`score_summary.dart`. 저장 시임 `manualScoreControllerProvider`(Codex override). 구현 기록 `wiki/suneung-lab-manual-score-input-ui-2026-12-16.md`.
+- 렌더: 디자인 토큰 1:1 HTML 프리뷰 6종(메인 유/무, 점수·등급 입력, 선택과목, 숫자 키보드-소수점, 준비 중). Flutter 에뮬레이터 아님(세션에 SDK 없음 → `flutter analyze` NOT_ANALYZED; Codex 검증).
+
+**경계 재확인:** 본 문서의 화면·상호작용·카피는 Claude(UI). 저장·등급 산출·영속화·`input_method` 확정은 Codex. 두 작업은 §1·§8 경계에서 분리된다.

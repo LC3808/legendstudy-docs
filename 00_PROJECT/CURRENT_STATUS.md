@@ -10,11 +10,13 @@ SUPERSEDES: —
 SUPERSEDED_BY: —
 -->
 
-## 수능 LAB 점수 직접 입력 UI/UX 명세 (APP93) — 2026-12-16 — DESIGNED / NOT IMPLEMENTED
+## 수능 LAB 점수 직접 입력 (APP93) — 2026-12-16 — UI IMPLEMENTED(branch) / NOT MERGED / NOT DEPLOYED
 
-Owner 티켓 APP93: 기존 수능 LAB **자동채점** 옆에 **점수 직접 입력**(과목별 원점수 + 선택적 1~9등급, 한 화면 일괄, 미응시 공란 제외) 입력 방식을 추가한다. 학생 입력 등급 **우선 적용**, 미입력 시에만 기존 등급컷으로 **예상 등급** 산출, 등급컷 없으면 원점수만(임의 등급 생성 금지), 불일치 시 학생 등급 유지. 역할 분담: **Claude = 입력/표시 화면 UI/UX, Codex = 저장·등급 산출 로직**. 기존 시험 카탈로그(`exams`/`exam_subjects`)·성적 관리(`mock_exam_attempts`/`mock_exam_result_snapshots`)·등급컷(`grade_cutoff_*`/`mock_grade_*`) 재사용, **자동채점·오답노트 보존**(직접 입력은 `mock_exam_answers` 미생성 → 오답노트 비생성).
+Owner 티켓 APP93: 기존 수능 LAB **자동채점** 옆에 **점수 직접 입력**(과목별 원점수 + 선택적 1~9등급, 한 화면 일괄, 미응시 공란 제외) 입력 방식을 추가한다. 학생 입력 등급 **우선 적용**, 미입력 시에만 기존 등급컷으로 **예상 등급** 산출, 등급컷 없으면 원점수만(임의 등급 생성 금지), 불일치 시 학생 등급 유지. 역할 분담: **Claude = 입력/표시 화면 UI, Codex = 저장·등급 산출 로직**. 기존 시험 카탈로그(`exams`/`exam_subjects`)·성적 관리(`mock_exam_attempts`/`mock_exam_result_snapshots`)·등급컷(`grade_cutoff_*`/`mock_grade_*`) 재사용, **자동채점·오답노트 보존**(직접 입력은 `mock_exam_answers` 미생성 → 오답노트 비생성).
 
-상태: **UI/UX 명세만 작성(DESIGNED). 코드/DB/RPC/Production 변경 없음.** 표면은 APP(Flutter) 수능 LAB(SOURCE_OF_TRUTH #6). Codex 선결: 직접 입력 `input_method` 값 확정(현재 enum `automatic`만), 학생 vs 시스템 산출 등급 내부 구분 필드, 과목 만점 단일 소스, 수정/삭제 RPC(자동채점 보호 가드). 명세·데이터 계약·수용 기준: [handoff](../90_HISTORY/2026-12-16-suneung-lab-manual-score-entry-uiux.md) · [daily](../90_HISTORY/DAILY/2026-12-16.md). Branch `claude/suneung-lab-manual-score-entry-uiux-20261216`(PR Open, 미병합).
+Owner 수정 반영: 메인은 시험 먼저 고르는 구조 대신 **2×2 메뉴**([모의고사·수능 시험 보기][점수 입력]/[성적 분석][합격 가능 대학 조회], 뒤 둘은 준비 중 "서비스 준비 중이에요.") + 독립 **나의 오답노트** 카드 + **나의 성적 기록**(제목·새로고침·연도/학년/과목 필터, '모의고사로 가기' 제거). 등급은 **한 줄만**(학생 입력/시스템 추정/공식 확정 중 하나) 표시.
+
+상태: **APP(Flutter) UI 구현 완료(브랜치), 자동채점·오답노트 보존, 코드 리뷰/빌드·백엔드 연동은 Codex.** 표면은 APP 수능 LAB(SOURCE_OF_TRUTH #6). 이 세션에 Flutter SDK 부재로 `flutter analyze` **미수행(NOT_ANALYZED)**. Codex 선결: 저장 RPC + `input_method='self_reported'` 확정(현재 enum `automatic`만) + 학생/시스템 등급 내부 구분 + 과목 만점 단일 소스 + 수정/삭제 가드. 명세·계약·수용 기준: [handoff](../90_HISTORY/2026-12-16-suneung-lab-manual-score-entry-uiux.md) · [daily](../90_HISTORY/DAILY/2026-12-16.md). APP 구현 PR [legendstudy-app#13](https://github.com/LC3808/legendstudy-app/pull/13) (branch `claude/suneung-lab-manual-score-ui-20261216`, 미병합), 구현 기록 `legendstudy-app wiki/suneung-lab-manual-score-input-ui-2026-12-16.md`. 디자인 토큰 1:1 렌더 6종 제공.
 
 ## WEB Owner review — 2026-10-24 — IN PROGRESS / NOT DEPLOYED
 
